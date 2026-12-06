@@ -1063,4 +1063,49 @@ The user explicitly asked for this before continuing M2 development.
 - Publish `site/` to the chosen host once the domain and placeholder email/URLs are confirmed.
 - Then continue with M2 in ID order, starting at M2-00 (naming clearance).
 
+---
+
+## 2026-12-06 — Landing page deep pass: typography, liquid glass, rich hero
+
+**Scope:** inspect meetribbon.app in detail and take the landing page further. The user
+asked for the reference hero treatment, exact typography research, a true liquid-glass
+effect, no em dashes and no promotional badges.
+
+### Done
+
+- **Typography research:** read the reference CSS bundle and computed styles. It uses
+  Instrument Sans Variable (400 to 700, two Latin WOFF2 subsets) for UI text, a plain
+  generic `serif` for display, and Caveat for one handwritten annotation. We self-host all
+  three fonts, and deliberately upgraded display to Instrument Serif in the same spirit.
+  Exact reference metrics applied: 12 px uppercase 600 / .14em eyebrow, 12 px nav links,
+  16 px bold brand, 18 px hero subtitle, 88 px hero headline at lg with -0.025em tracking.
+- **Liquid glass:** reproduced the reference filter chain exactly (feTurbulence fractalNoise
+  0.05, blur 2, feDisplacementMap scale 70 R/B, blur 4, feComposite over) as
+  `#copyfie-liquid-glass`, applied to a sibling lens layer inside the hero CTA with a
+  specular rim. Added a real blur/saturate fallback layer for Safari and Firefox, a
+  pointer-driven specular highlight, and a solid fallback under
+  `prefers-reduced-transparency`. Verified in Chromium with an element screenshot.
+- **Rich hero:** downloaded the reference hero background to study it, then built an
+  original equivalent from Unsplash photo `photo-1598920710727-e6c74781538c` (free license),
+  posterized and Floyd Steinberg dithered locally. Added original inline SVG birds with two
+  drifting flocks, a blue wash for legibility, reduced floating glass cards, and brought
+  the sunflower strip into the first viewport.
+- **More depth:** replaced the static hero screenshot with a live palette that auto types
+  search queries and filters results, added a proof stat strip with animated counters, an
+  app marquee, a keyboard visual and a comparison table.
+- **Cleanup:** removed all em dashes from `site/`, replaced badge-style pills with plain
+  labels, and deleted unused font and logo assets. Added font attribution to
+  `THIRD_PARTY.md` and `third_party/licenses/site-fonts-OFL.txt`.
+
+### Verification
+
+- Reloaded in Chromium: no console errors, all fonts loaded, computed hero headline is
+  Instrument Serif 88 px with -2.2 px tracking, lens reports the SVG backdrop filter.
+- Checked hero, demo, stats, split sections, comparison, pricing, FAQ and footer
+  screenshots. Auto typing and stat counters behave correctly.
+
+### Next up
+
+- Publish `site/` once domain, email and installer URLs are confirmed, then resume M2-00.
+
 

@@ -95,10 +95,17 @@ with the notice in `third_party/licenses/lucide-ISC.txt`.
 | Font | Version | License | Purpose | Text |
 |---|---|---|---|---|
 | Inter | 5.2.8 (Latin subset) | SIL OFL 1.1 | Palette and settings UI typeface | `third_party/licenses/inter-OFL.txt` |
+| Instrument Sans Variable | Google Fonts release | SIL OFL 1.1 | Landing page UI typeface | `third_party/licenses/site-fonts-OFL.txt` |
+| Instrument Serif | Google Fonts release | SIL OFL 1.1 | Landing page display headlines | `third_party/licenses/site-fonts-OFL.txt` |
+| Caveat | Google Fonts release | SIL OFL 1.1 | Landing page handwritten annotation | `third_party/licenses/site-fonts-OFL.txt` |
 
-The font is a self-hosted Latin-subset variable WOFF2 in `src/assets/fonts/` (33 KB); no
-network request is made at runtime. macOS uses the system SF stack first; Windows/Linux use
-Inter.
+Inter is a self-hosted Latin-subset variable WOFF2 in `src/assets/fonts/` (33 KB). The
+landing page fonts are self-hosted in `site/assets/`; no network request is made at runtime.
+macOS uses the system SF stack first; Windows/Linux use Inter in the app.
+
+The landing page hero photo in `site/assets/hero-sunflowers.webp` is derived from Unsplash
+photo `photo-1598920710727-e6c74781538c` under the Unsplash License. It was resized,
+posterized and dithered locally. The birds and glass overlays are original SVG/CSS.
 
 ## 4. License policy
 

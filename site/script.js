@@ -39,16 +39,30 @@
     revealItems.forEach(function (item) { item.classList.add("in"); });
   }
 
+  /* ---------- Liquid-glass pointer highlight ---------- */
+  const glassButton = document.querySelector(".btn-glass");
+  if (glassButton && window.matchMedia("(pointer: fine)").matches) {
+    glassButton.addEventListener("pointermove", function (event) {
+      const rect = glassButton.getBoundingClientRect();
+      glassButton.style.setProperty("--shine-x", ((event.clientX - rect.left) / rect.width) * 100 + "%");
+      glassButton.style.setProperty("--shine-y", ((event.clientY - rect.top) / rect.height) * 100 + "%");
+    });
+    glassButton.addEventListener("pointerleave", function () {
+      glassButton.style.setProperty("--shine-x", "30%");
+      glassButton.style.setProperty("--shine-y", "-10%");
+    });
+  }
+
   /* ---------- Interactive demo ---------- */
   const demoItems = [
     { title: "https://docs.copyfie.app/architecture", meta: "Safari · 2h ago", kind: "text", initial: "h" },
     { title: "Pay once, use it on three devices", meta: "Notes · 5h ago", kind: "text", initial: "P" },
-    { title: "Design review — Friday 11:00", meta: "Mail · Yesterday", kind: "text", initial: "D" },
+    { title: "Design review, Friday 11:00", meta: "Mail · Yesterday", kind: "text", initial: "D" },
     { title: "Screenshot 2026-12-04 at 14.32.png", meta: "Image · 1440 × 900", kind: "image", icon: "i-image" },
     { title: "Q4-report-final-v3.xlsx", meta: "3 files · Finder", kind: "files", icon: "i-file" },
     { title: "const greet = (name) => `Hi, ${name}!`", meta: "VS Code · 3h ago", kind: "text", initial: "c" },
     { title: ".support@copyfie.app", meta: "Contacts · 1d ago", kind: "text", initial: "s" },
-    { title: "Brand palette — system blue #0A63E6", meta: "Figma · Yesterday", kind: "text", initial: "B" }
+    { title: "Brand palette, system blue #0A63E6", meta: "Figma · Yesterday", kind: "text", initial: "B" }
   ];
 
   const resultsEl = document.getElementById("demo-results");
@@ -72,7 +86,7 @@
     });
 
     if (!matches.length) {
-      resultsEl.innerHTML = '<li class="demo-empty">No matches — try another search.</li>';
+      resultsEl.innerHTML = '<li class="demo-empty">No matches, try another search.</li>';
       return;
     }
 
@@ -132,6 +146,90 @@
 
   renderDemo();
 
+  /* ---------- Live hero palette ---------- */
+  const heroSearch = document.getElementById("hero-search");
+  const heroResults = document.getElementById("hero-results");
+  let typingStopped = false;
+
+  const renderHero = function () {
+    const query = heroSearch.value.trim().toLowerCase();
+    const matches = demoItems.filter(function (item) {
+      return !query || item.title.toLowerCase().indexOf(query) !== -1 || item.meta.toLowerCase().indexOf(query) !== -1;
+    }).slice(0, 6);
+    if (!matches.length) {
+      heroResults.innerHTML = '<li class="hw-result"><span class="hw-meta">No matches, try another word.</span></li>';
+      return;
+    }
+    heroResults.innerHTML = matches.map(function (item, index) {
+      return '<li class="hw-result' + (index === 0 ? " selected" : "") + '">' +
+        '<span class="hw-icon">' + kindIcon(item) + "</span>" +
+        '<span class="hw-title">' + escapeHtml(item.title) + "</span>" +
+        '<span class="hw-meta">' + escapeHtml(item.meta) + "</span>" +
+        '<span class="hw-num">' + (index + 1) + "</span></li>";
+    }).join("");
+  };
+
+  heroSearch.addEventListener("input", renderHero);
+  heroSearch.addEventListener("focus", function () { typingStopped = true; });
+  heroSearch.addEventListener("pointerdown", function () { typingStopped = true; });
+  renderHero();
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const phrases = ["design", "report", "spec", "hello"];
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+    const type = function () {
+      if (typingStopped) return;
+      const target = phrases[phraseIndex];
+      if (!deleting) {
+        charIndex += 1;
+        heroSearch.value = target.slice(0, charIndex);
+        if (charIndex === target.length) {
+          deleting = true;
+          setTimeout(type, 1400);
+          return;
+        }
+        setTimeout(type, 115);
+      } else {
+        charIndex -= 1;
+        heroSearch.value = target.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(type, 550);
+          return;
+        }
+        setTimeout(type, 55);
+      }
+      renderHero();
+    };
+    setTimeout(type, 1600);
+  }
+
+  /* ---------- Animated proof counters ---------- */
+  const counters = document.querySelectorAll(".stat-value [data-count]");
+  if ("IntersectionObserver" in window) {
+    const countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        const target = Number(entry.target.dataset.count);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          entry.target.textContent = String(target);
+          return;
+        }
+        const start = performance.now();
+        const step = function (now) {
+          const progress = Math.min((now - start) / 900, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          entry.target.textContent = String(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (counter) { countObserver.observe(counter); });
+  }
+
   /* ---------- Pricing switch ---------- */
   const planButtons = document.querySelectorAll(".plan-switch button");
   const priceValue = document.querySelector(".price-value");
@@ -166,7 +264,7 @@
     if (!email) return;
     const subject = encodeURIComponent("Notify me when Copyfie is ready");
     const body = encodeURIComponent("Please send the first build to " + email + ".");
-    signupStatus.textContent = "Opening your email app — just press Send.";
+    signupStatus.textContent = "Opening your email app, just press Send.";
     window.location.href = "mailto:support@copyfie.app?subject=" + subject + "&body=" + body;
   });
 })();

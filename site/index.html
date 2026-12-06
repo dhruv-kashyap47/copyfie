@@ -4,23 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>document.documentElement.classList.add("js");</script>
-  <title>Copyfie — Everything you copy, right where you need it</title>
-  <meta name="description" content="Copyfie quietly remembers everything you copy — text, images and files — and brings it back with one keystroke. Local-first, private by default, pay once." />
+  <title>Copyfie: Everything you copy, right where you need it</title>
+  <meta name="description" content="Copyfie quietly remembers everything you copy, from text to images and files, then brings it back with one keystroke. Local-first, private by default, pay once." />
   <meta name="keywords" content="clipboard manager, clipboard history, clipboard manager Windows, clipboard manager Mac, Linux clipboard, copy paste, text snippet manager, private clipboard" />
   <link rel="canonical" href="https://copyfie.app/" />
   <link rel="icon" href="assets/app-icon.png" type="image/png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Copyfie — Everything you copy, right where you need it" />
+  <meta property="og:title" content="Copyfie: Everything you copy, right where you need it" />
   <meta property="og:description" content="A private, local-first clipboard manager for Windows, macOS and Linux. Copy anything. Paste anywhere. Pay once." />
   <meta property="og:url" content="https://copyfie.app/" />
   <meta property="og:site_name" content="Copyfie" />
   <meta property="og:image" content="https://copyfie.app/assets/app-icon.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Copyfie — Everything you copy, right where you need it" />
+  <meta name="twitter:title" content="Copyfie: Everything you copy, right where you need it" />
   <meta name="twitter:description" content="A private, local-first clipboard manager for Windows, macOS and Linux. Pay once." />
 
-  <link rel="preload" href="assets/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
@@ -80,6 +80,20 @@
     <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6.5a2.5 2.5 0 1 0-2.5 2.5H9zm0 0v11m0 0H6.5A2.5 2.5 0 1 1 9 15m6-8.5A2.5 2.5 0 1 1 17.5 9H15zm0 0v11m0 0h2.5A2.5 2.5 0 1 1 15 15m-6 0h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
+  <!-- Liquid-glass lens: turbulence -> soften -> displace -> blur -> composite.
+       Applied as a backdrop filter to a sibling layer inside the hero CTA. -->
+  <svg class="liquid-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="copyfie-liquid-glass" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence" />
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="70" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+        <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Floating nav -->
   <header class="site-header" id="top">
     <nav class="nav-pill" aria-label="Main navigation">
@@ -109,9 +123,24 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <div class="hero-glow hero-glow-a"></div>
-        <div class="hero-glow hero-glow-b"></div>
-        <div class="hero-grid"></div>
+        <img class="hero-photo" src="assets/hero-sunflowers.webp" alt="" fetchpriority="high" />
+        <div class="hero-wash"></div>
+        <div class="bird-flock bird-flock-a">
+          <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+            <path d="M120,300 q5,-5 10,0 q5,-5 10,0" />
+            <path d="M230,272 q4,-4 8,0 q4,-4 8,0" />
+            <path d="M310,326 q3.5,-3.5 7,0 q3.5,-3.5 7,0" />
+            <path d="M420,250 q4.5,-4.5 9,0 q4.5,-4.5 9,0" />
+            <path d="M505,292 q3,-3 6,0 q3,-3 6,0" />
+          </svg>
+        </div>
+        <div class="bird-flock bird-flock-b">
+          <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet">
+            <path d="M180,200 q3,-3 6,0 q3,-3 6,0" />
+            <path d="M265,225 q2.5,-2.5 5,0 q2.5,-2.5 5,0" />
+            <path d="M340,182 q3.5,-3.5 7,0 q3.5,-3.5 7,0" />
+          </svg>
+        </div>
         <div class="float-card float-card-1"><span class="fc-dot"></span><span>https://docs/spec.md</span></div>
         <div class="float-card float-card-2"><span class="fc-avatar">S</span><span>Thanks, that works!</span></div>
         <div class="float-card float-card-3"><span class="fc-badge">⌘ ⇧ Space</span><span>Paste anywhere</span></div>
@@ -122,13 +151,19 @@
         <div class="eyebrow hero-eyebrow">Copy anything. Paste anywhere.</div>
         <h1>Everything you copy,<br /><em>right where you need it.</em></h1>
         <p class="hero-sub">
-          Copyfie quietly remembers everything you copy — text, images and files —<br class="desktop-only" />
+          Copyfie quietly remembers everything you copy, from text to images and files,<br class="desktop-only" />
           then brings it back with one keystroke. Local-first, private by default.
         </p>
         <div class="hero-actions">
           <a class="btn btn-glass btn-lg" href="#download">
-            <svg class="icon"><use href="#i-download" /></svg>
-            <span>Download for free</span>
+            <span class="glass-frost" aria-hidden="true"></span>
+            <span class="glass-lens" aria-hidden="true"></span>
+            <span class="glass-rim" aria-hidden="true"></span>
+            <span class="glass-shine" aria-hidden="true"></span>
+            <span class="glass-label">
+              <svg class="icon"><use href="#i-download" /></svg>
+              <span>Download for free</span>
+            </span>
           </a>
           <a class="btn btn-play" href="#demo" aria-label="See the live demo">
             <svg class="icon"><use href="#i-play" /></svg>
@@ -145,8 +180,22 @@
         </div>
       </div>
 
-      <div class="hero-shot" aria-hidden="true">
-        <img src="assets/palette-light.png" alt="Copyfie palette" />
+      <div class="hero-shot">
+        <div class="hero-window">
+          <div class="hw-top">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span>Copyfie</span>
+            <span class="hw-live">Interactive preview</span>
+          </div>
+          <label class="hw-search">
+            <svg class="icon"><use href="#i-search" /></svg>
+            <input id="hero-search" type="search" placeholder="Try typing design, report, or spec…" autocomplete="off" aria-label="Search the live hero palette" />
+            <span class="hw-key">⌘ ⇧ Space</span>
+          </label>
+          <div class="hw-filters"><span class="active">All</span><span>Text</span><span>Images</span><span>Files</span><span>Pinned</span></div>
+          <ul class="hw-results" id="hero-results" aria-live="polite"></ul>
+          <div class="hw-footer"><kbd>↑↓</kbd> navigate <kbd>Enter</kbd> paste <kbd>Esc</kbd> close <span>Ctrl ⇧ Space</span></div>
+        </div>
       </div>
     </section>
 
@@ -156,14 +205,14 @@
         <div class="section-head">
           <p class="eyebrow">Try it</p>
           <h2 class="serif">What is Copyfie?</h2>
-          <p class="lead">The clipboard you wish your computer shipped with. Type to find anything you've copied — right here, in this page.</p>
+          <p class="lead">The clipboard you wish your computer shipped with. Type to find anything you've copied, right here on this page.</p>
         </div>
 
         <div class="demo-card reveal">
           <div class="demo-chrome">
             <div class="window-dots"><i></i><i></i><i></i></div>
             <span>Copyfie</span>
-            <span class="demo-hint">Live demo</span>
+            <span class="demo-hint">Interactive demo</span>
           </div>
           <div class="demo-body">
             <label class="demo-search">
@@ -181,6 +230,7 @@
             <div class="demo-toast" id="demo-toast" role="status">Copied to clipboard</div>
           </div>
         </div>
+        <span class="hand-note" aria-hidden="true">go on, try it ↗</span>
         <p class="demo-footnote">This is an interactive preview. The real app captures from every app on your computer.</p>
       </div>
     </section>
@@ -198,7 +248,7 @@
           <article class="feature-card reveal">
             <div class="feature-icon"><svg class="icon"><use href="#i-clock" /></svg></div>
             <h3>Unlimited history</h3>
-            <p>Every copy is kept for 30 days by default — or forever, if you prefer. Pinned items never expire.</p>
+            <p>Every copy is kept for 30 days by default, or forever if you prefer. Pinned items never expire.</p>
           </article>
           <article class="feature-card reveal">
             <div class="feature-icon"><svg class="icon"><use href="#i-search" /></svg></div>
@@ -229,19 +279,44 @@
       </div>
     </section>
 
+    <!-- Proof strip -->
+    <section class="stats-section" aria-label="Copyfie by the numbers">
+      <div class="container stats-grid">
+        <div class="stat reveal"><p class="stat-value"><span data-count="30">30</span><small>MB</small></p><p>idle memory with no window open</p></div>
+        <div class="stat reveal"><p class="stat-value"><span data-count="37">37</span><small>ms</small></p><p>warm open, p95 on 10,000 items</p></div>
+        <div class="stat reveal"><p class="stat-value"><span data-count="3">3</span><small>devices</small></p><p>included in every license</p></div>
+        <div class="stat reveal"><p class="stat-value"><span data-count="0">0</span><small>bytes</small></p><p>of clipboard data uploaded</p></div>
+      </div>
+      <div class="marquee reveal" aria-label="Works with the apps you already use">
+        <div class="marquee-track">
+          <div class="marquee-set">
+            <span>VS Code</span><span>Safari</span><span>Terminal</span><span>Figma</span><span>Mail</span><span>Chrome</span><span>Finder</span><span>Slack</span><span>Notes</span><span>Photoshop</span>
+          </div>
+          <div class="marquee-set" aria-hidden="true">
+            <span>VS Code</span><span>Safari</span><span>Terminal</span><span>Figma</span><span>Mail</span><span>Chrome</span><span>Finder</span><span>Slack</span><span>Notes</span><span>Photoshop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Split feature: visual + copy -->
     <section class="section split-section" id="how">
       <div class="container split">
         <div class="split-copy reveal">
           <p class="eyebrow">How it works</p>
           <h2 class="serif">Open. Find. Paste. Done.</h2>
-          <p>Copyfie lives in your menu bar or tray. Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> and the palette appears under your cursor — already populated, already focused.</p>
+          <p>Copyfie lives in your menu bar or tray. Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> and the palette appears under your cursor, already populated and already focused.</p>
           <p>Type a few letters. Press Enter. The window disappears and your text lands in the app you were using, exactly where you left it.</p>
           <ul class="check-list">
-            <li><svg class="icon"><use href="#i-check" /></svg> No waiting for the database — cached rows paint instantly</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> No waiting for the database, cached rows paint instantly</li>
             <li><svg class="icon"><use href="#i-check" /></svg> Focus is restored before the paste keystroke is sent</li>
             <li><svg class="icon"><use href="#i-check" /></svg> Your own paste is suppressed, so it never duplicates</li>
           </ul>
+          <div class="keys-visual" aria-hidden="true">
+            <span class="key">Ctrl</span><span class="plus">+</span><span class="key">Shift</span><span class="plus">+</span><span class="key">Space</span>
+            <span class="keys-arrow">→</span>
+            <span class="key small">1</span><span class="key small">2</span><span class="key small">3</span><span class="key small">…</span>
+          </div>
         </div>
         <div class="split-visual reveal">
           <div class="visual-frame">
@@ -307,6 +382,31 @@
           <li><a href="#faq"><span><strong>Windows, macOS or Linux?</strong><small>What is supported today and what is coming.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
           <li><a href="#faq"><span><strong>How does the trial work?</strong><small>14 days, every feature, no card.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section compare-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">The difference</p>
+          <h2 class="serif">A clipboard that actually remembers.</h2>
+          <p class="lead">Everything else either forgets, asks you to sign in, or sends your copies somewhere else.</p>
+        </div>
+        <div class="compare-table reveal" role="table" aria-label="Clipboard solution comparison">
+          <div class="compare-row compare-head" role="row">
+            <span role="columnheader"></span>
+            <span role="columnheader">System clipboard</span>
+            <span role="columnheader">Cloud clipboard tools</span>
+            <span role="columnheader" class="compare-highlight">Copyfie</span>
+          </div>
+          <div class="compare-row" role="row"><span role="cell">Keeps a searchable history</span><span role="cell">No</span><span role="cell">Yes</span><span role="cell" class="compare-highlight">Yes</span></div>
+          <div class="compare-row" role="row"><span role="cell">Finds an item in milliseconds</span><span role="cell">No</span><span role="cell">Depends on the cloud</span><span role="cell" class="compare-highlight">Instant, local</span></div>
+          <div class="compare-row" role="row"><span role="cell">Works offline</span><span role="cell">Yes</span><span role="cell">Often not</span><span role="cell" class="compare-highlight">Yes</span></div>
+          <div class="compare-row" role="row"><span role="cell">Needs an account</span><span role="cell">No</span><span role="cell">Usually</span><span role="cell" class="compare-highlight">No</span></div>
+          <div class="compare-row" role="row"><span role="cell">Uploads clipboard contents</span><span role="cell">No</span><span role="cell">Often yes</span><span role="cell" class="compare-highlight">Never</span></div>
+          <div class="compare-row" role="row"><span role="cell">Pay once, no subscription</span><span role="cell">Free</span><span role="cell">Rarely</span><span role="cell" class="compare-highlight">Yes</span></div>
+        </div>
       </div>
     </section>
 
