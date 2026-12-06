@@ -62,10 +62,10 @@ Unsplash License:
 - close-up sunflower right: `photo-1610358025593-b58c5323fea7`
 - close-up sunflower left: `photo-1594616647927-2382fe456b07`
 
-The close-ups were cut out with GrabCut, sky and cloud remnants removed by hue mask,
-composited, then saturation and contrast adjusted, posterized and Floyd Steinberg dithered
-to match the stylized reference look. The birds are original inline SVG paths animated in
-CSS.
+The close-ups were cut out with GrabCut, sky and cloud remnants removed by hue mask, then
+composited and gently color graded with a fine film grain. There is no posterize or heavy
+dither, so the sky stays smooth and photographic instead of torn. The birds are original
+inline SVG paths animated in CSS.
 
 ## Brand assets
 
@@ -84,6 +84,7 @@ CSS.
   to a real list or backend when one exists; it does not store addresses anywhere today.
 - The "Buy" button is a placeholder until Paddle checkout is configured (M2-16).
 - Both palette demos are UI simulations with sample clipboard items; neither accesses a
-  real clipboard. The hero palette is interactive but does not animate on its own, so the
-  page never shifts while it is being read.
+  real clipboard. The hero preview cycles its selection with a moving cursor and a paste
+  confirmation toast. It pauses permanently on focus or pointerdown, respects reduced
+  motion, and never changes the page height.
 - Copy on this page contains no em dashes, no kicker labels and no promotional badges.

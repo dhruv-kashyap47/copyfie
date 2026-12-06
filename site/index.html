@@ -152,8 +152,8 @@
       <div class="hero-inner">
         <h1>Everything you copy,<br /><em>right where you need it.</em></h1>
         <p class="hero-sub">
-          Copyfie quietly remembers everything you copy, from text to images and files,<br class="desktop-only" />
-          then brings it back with one keystroke. Local-first, private by default.
+          Copyfie gives your clipboard a memory. Everything you copy stays close,<br class="desktop-only" />
+          searchable in a flash, and one keystroke from any app.
         </p>
         <div class="hero-actions">
           <a class="btn btn-glass btn-lg" href="#download">
@@ -195,6 +195,15 @@
           </label>
           <div class="hw-filters"><span class="active">All</span><span>Text</span><span>Images</span><span>Files</span><span>Pinned</span></div>
           <ul class="hw-results" id="hero-results" aria-live="polite"></ul>
+          <div class="hw-cursor" aria-hidden="true">
+            <span class="hw-cursor-icon">
+              <svg viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.6L9.6 20z" fill="#fff" stroke="#0b1630" stroke-width="1.5" stroke-linejoin="round" /></svg>
+            </span>
+          </div>
+          <div class="hw-toast" id="hw-toast" aria-hidden="true">
+            <svg class="icon"><use href="#i-check" /></svg>
+            Pasted into your app
+          </div>
           <div class="hw-footer"><kbd>↑↓</kbd> navigate <kbd>Enter</kbd> paste <kbd>Esc</kbd> close <span>Ctrl ⇧ Space</span></div>
         </div>
       </div>

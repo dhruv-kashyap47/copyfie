@@ -149,12 +149,29 @@
   /* ---------- Live hero palette ---------- */
   const heroSearch = document.getElementById("hero-search");
   const heroResults = document.getElementById("hero-results");
+  const heroWindow = document.querySelector(".hero-window");
+  const hwCursor = document.querySelector(".hw-cursor");
+  const hwToast = document.getElementById("hw-toast");
+  let previewIndex = 0;
+  let previewPaused = false;
+
+  const positionCursor = function () {
+    if (!hwCursor) return;
+    const rows = heroResults.querySelectorAll(".hw-result");
+    const row = rows[previewIndex % rows.length];
+    if (!row) return;
+    const windowRect = heroWindow.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    hwCursor.style.transform = "translate(" + (rowRect.left - windowRect.left + 46) + "px, " +
+      (rowRect.top - windowRect.top + 12) + "px)";
+  };
 
   const renderHero = function () {
     const query = heroSearch.value.trim().toLowerCase();
     const matches = demoItems.filter(function (item) {
       return !query || item.title.toLowerCase().indexOf(query) !== -1 || item.meta.toLowerCase().indexOf(query) !== -1;
     }).slice(0, 6);
+    previewIndex = 0;
     if (!matches.length) {
       heroResults.innerHTML = '<li class="hw-result"><span class="hw-meta">No matches, try another word.</span></li>';
       return;
@@ -166,10 +183,33 @@
         '<span class="hw-meta">' + escapeHtml(item.meta) + "</span>" +
         '<span class="hw-num">' + (index + 1) + "</span></li>";
     }).join("");
+    positionCursor();
   };
 
   heroSearch.addEventListener("input", renderHero);
+  heroSearch.addEventListener("focus", function () { previewPaused = true; });
+  heroWindow.addEventListener("pointerdown", function () { previewPaused = true; });
   renderHero();
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () {
+      if (previewPaused) return;
+      const rows = heroResults.querySelectorAll(".hw-result");
+      if (!rows.length) return;
+      rows.forEach(function (row) { row.classList.remove("selected"); });
+      previewIndex = (previewIndex + 1) % rows.length;
+      rows[previewIndex].classList.add("selected");
+      positionCursor();
+      if (hwCursor) {
+        hwCursor.classList.add("click");
+        setTimeout(function () { hwCursor.classList.remove("click"); }, 240);
+      }
+      if (hwToast) {
+        hwToast.classList.add("show");
+        setTimeout(function () { hwToast.classList.remove("show"); }, 1200);
+      }
+    }, 2800);
+  }
 
   /* ---------- Pricing switch ---------- */
   const planButtons = document.querySelectorAll(".plan-switch button");

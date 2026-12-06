@@ -1177,4 +1177,36 @@ effect, no em dashes and no promotional badges.
 
 - Publish `site/`, then resume M2-00.
 
+---
+
+## 2026-12-07 — Hero artwork cleanup, live preview motion, final copy
+
+**Scope:** the user called the posterized hero too torn and asked for an award winning
+look plus real animation in the interactive preview.
+
+### Done
+
+- **Clean artwork:** rebuilt `hero-sunflowers.webp` from the same three Unsplash sources
+  with GrabCut cutouts and hue masking, but removed posterize and Floyd Steinberg dither.
+  Gentle color grade plus fine film grain gives a smooth photographic sky and crisp flowers
+  with no torn edges. The birds, wash and scrim remain.
+- **Live preview motion:** the hero palette now cycles its selected row every 2.8 seconds
+  with a cursor that glides to the row, a small press pop, and a paste confirmation toast.
+  It pauses permanently on focus or pointerdown, respects reduced motion, and never changes
+  the result count or page height.
+- **New hero copy:** replaced the subtitle with "Copyfie gives your clipboard a memory.
+  Everything you copy stays close, searchable in a flash, and one keystroke from any app."
+  No repeated Local-first or private by default phrasing in the hero.
+- **Docs:** updated `site/README.md` with the new artwork and animation details.
+
+### Verification
+
+- Chromium: no console errors. Cursor moved between rows and selection advanced while hero
+  height stayed at 1167 px. Toast renders correctly over the window.
+- Full page reviewed end to end after the changes.
+
+### Next up
+
+- Publish `site/`, then resume M2-00.
+
 
