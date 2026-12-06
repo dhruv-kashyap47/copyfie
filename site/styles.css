@@ -346,8 +346,15 @@ body.scrolled .nav-pill {
 }
 .hw-live {
   margin-left: auto;
+  display: inline-flex; align-items: center; gap: .35rem;
   color: var(--muted);
   font-size: .7rem; font-weight: 550;
+}
+.hw-clipboard { width: 14px; height: 14px; color: var(--muted-2); transition: color .2s ease, transform .2s ease; }
+.hw-clipboard.flash { animation: clipboardFlash .8s ease; }
+@keyframes clipboardFlash {
+  25% { color: #16a34a; transform: scale(1.3) rotate(-6deg); }
+  60% { color: #16a34a; transform: scale(1); }
 }
 .hw-search {
   display: flex; align-items: center; gap: .65rem;
@@ -398,16 +405,62 @@ body.scrolled .nav-pill {
 .hw-footer span { margin-left: auto; color: var(--muted-2); }
 .hw-cursor {
   position: absolute; top: 0; left: 0; z-index: 20;
-  width: 22px; height: 22px;
+  width: 26px; height: 26px;
   pointer-events: none;
   transform: translate(68px, 320px);
-  transition: transform .6s cubic-bezier(.22,1,.36,1);
-  filter: drop-shadow(0 3px 3px rgba(0,0,0,.35));
+  transition: transform .56s cubic-bezier(.34,1.08,.5,1), filter .3s ease;
+  will-change: transform;
+  filter: drop-shadow(0 2px 2px rgba(4,18,48,.4));
 }
 .hw-cursor-icon { display: block; width: 100%; height: 100%; }
 .hw-cursor-icon svg { width: 100%; height: 100%; }
-.hw-cursor.click .hw-cursor-icon { animation: cursorPop .24s ease; }
-@keyframes cursorPop { 40% { transform: scale(.82); } }
+.hw-cursor.moving { filter: drop-shadow(0 7px 7px rgba(4,18,48,.3)); }
+.hw-cursor.moving .hw-cursor-icon { animation: cursorTravel .56s ease; }
+@keyframes cursorTravel {
+  0% { transform: scale(1) rotate(0); }
+  45% { transform: scale(1.09) rotate(-9deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.hw-cursor.click .hw-cursor-icon { animation: cursorPop .26s ease; }
+@keyframes cursorPop {
+  35% { transform: scale(.8) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.hw-click-ring {
+  position: absolute; left: 2px; top: 0;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.4);
+}
+.hw-cursor.click .hw-click-ring { animation: clickRing .56s ease-out; }
+@keyframes clickRing {
+  0% { opacity: .9; transform: scale(.4); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+.hw-copy-fly {
+  position: absolute; z-index: 40;
+  max-width: 180px;
+  padding: .14rem .45rem;
+  border-radius: 6px;
+  background: rgba(15,23,42,.94); color: #fff;
+  font-size: .65rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none;
+  animation: copyFly .85s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes copyFly {
+  0% { opacity: 0; transform: translate(0, 7px) scale(.92); }
+  16% { opacity: 1; transform: translate(0, 0) scale(1); }
+  65% { opacity: .95; transform: translate(calc(var(--dx, 0px) * .62), calc(var(--dy, -90px) * .62)) scale(.8); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -90px)) scale(.5); }
+}
+.hw-result .hw-title.copied { animation: titleCopied .85s ease; }
+@keyframes titleCopied {
+  25% { text-shadow: 0 0 14px rgba(255,255,255,.9); }
+  100% { text-shadow: none; }
+}
 .hw-toast {
   position: absolute; left: 50%; bottom: 54px; z-index: 30;
   display: flex; align-items: center; gap: .4rem;

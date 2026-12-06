@@ -152,18 +152,62 @@
   const heroWindow = document.querySelector(".hero-window");
   const hwCursor = document.querySelector(".hw-cursor");
   const hwToast = document.getElementById("hw-toast");
+  const hwClipboard = document.querySelector(".hw-clipboard");
   let previewIndex = 0;
   let previewPaused = false;
+
+  const activeRowCount = function () {
+    return Math.min(heroResults.querySelectorAll(".hw-result").length, 5);
+  };
 
   const positionCursor = function () {
     if (!hwCursor) return;
     const rows = heroResults.querySelectorAll(".hw-result");
-    const row = rows[previewIndex % rows.length];
+    const row = rows[previewIndex % activeRowCount()];
     if (!row) return;
     const windowRect = heroWindow.getBoundingClientRect();
-    const rowRect = row.getBoundingClientRect();
-    hwCursor.style.transform = "translate(" + (rowRect.left - windowRect.left + 46) + "px, " +
-      (rowRect.top - windowRect.top + 12) + "px)";
+    const footer = heroWindow.querySelector(".hw-footer");
+    const footerTop = footer ? footer.getBoundingClientRect().top : windowRect.bottom;
+    const title = row.querySelector(".hw-title") || row;
+    const titleRect = title.getBoundingClientRect();
+    const x = titleRect.left - windowRect.left + 12;
+    const y = Math.min(titleRect.top - windowRect.top - 4, footerTop - windowRect.top - 26);
+    hwCursor.style.transform = "translate(" + x + "px, " + y + "px)";
+  };
+
+  const animateCopy = function (row) {
+    const windowRect = heroWindow.getBoundingClientRect();
+    const title = row.querySelector(".hw-title");
+    if (title) {
+      title.classList.remove("copied");
+      void title.offsetWidth;
+      title.classList.add("copied");
+      setTimeout(function () { title.classList.remove("copied"); }, 900);
+
+      const fly = document.createElement("span");
+      fly.className = "hw-copy-fly";
+      fly.textContent = title.textContent;
+      const rect = title.getBoundingClientRect();
+      fly.style.left = (rect.left - windowRect.left) + "px";
+      fly.style.top = (rect.top - windowRect.top - 6) + "px";
+      if (hwClipboard) {
+        const clip = hwClipboard.getBoundingClientRect();
+        fly.style.setProperty("--dx", (clip.left + clip.width / 2 - rect.left - 40) + "px");
+        fly.style.setProperty("--dy", (clip.top + clip.height / 2 - rect.top + 6) + "px");
+      }
+      heroWindow.appendChild(fly);
+      setTimeout(function () { fly.remove(); }, 900);
+    }
+    if (hwClipboard) {
+      hwClipboard.classList.remove("flash");
+      void hwClipboard.offsetWidth;
+      hwClipboard.classList.add("flash");
+      setTimeout(function () { hwClipboard.classList.remove("flash"); }, 800);
+    }
+    if (hwToast) {
+      hwToast.classList.add("show");
+      setTimeout(function () { hwToast.classList.remove("show"); }, 1250);
+    }
   };
 
   const renderHero = function () {
@@ -195,18 +239,24 @@
     setInterval(function () {
       if (previewPaused) return;
       const rows = heroResults.querySelectorAll(".hw-result");
-      if (!rows.length) return;
+      const count = activeRowCount();
+      if (!count) return;
       rows.forEach(function (row) { row.classList.remove("selected"); });
-      previewIndex = (previewIndex + 1) % rows.length;
-      rows[previewIndex].classList.add("selected");
+      previewIndex = (previewIndex + 1) % count;
+      const active = rows[previewIndex];
+      active.classList.add("selected");
       positionCursor();
       if (hwCursor) {
-        hwCursor.classList.add("click");
-        setTimeout(function () { hwCursor.classList.remove("click"); }, 240);
-      }
-      if (hwToast) {
-        hwToast.classList.add("show");
-        setTimeout(function () { hwToast.classList.remove("show"); }, 1200);
+        hwCursor.classList.remove("click");
+        hwCursor.classList.add("moving");
+        setTimeout(function () {
+          hwCursor.classList.remove("moving");
+          hwCursor.classList.add("click");
+          animateCopy(active);
+          setTimeout(function () { hwCursor.classList.remove("click"); }, 560);
+        }, 570);
+      } else {
+        animateCopy(active);
       }
     }, 2800);
   }

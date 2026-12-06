@@ -1179,6 +1179,39 @@ effect, no em dashes and no promotional badges.
 
 ---
 
+## 2026-12-07 — Final polish: SVG Repo platform marks and realistic copy animation
+
+**Scope:** the user asked for the Linux logo from SVG Repo everywhere, polished Windows and
+macOS marks, a macOS hand cursor, and a preview that feels like text is actually copied.
+
+### Done
+
+- **SVG Repo marks:** replaced the Windows, macOS and Linux symbols everywhere with SVG Repo
+  icons `windows-501427`, `apple-506383` and `linux-503411`, inlined as currentColor paths.
+  The Linux mark is the bolder solid Tux so it reads at 16 px.
+- **macOS hand cursor:** replaced the arrow with SVG Repo `hand-95362`, styled as a white
+  pointing hand with a dark outline. Added a travel tilt and lift, a click pop, a click ring
+  and a smoother overshoot ease.
+- **Realistic copy motion:** the hand now moves onto the row title, clicks, and a ghost of
+  the title text flies toward the clipboard icon in the window top bar. That icon flashes,
+  the title gets a brief highlight, and the toast reads "Copied to clipboard". The cycle
+  uses only the top five rows so the cursor never reaches the footer.
+- **Playwright verification:** served `site/` locally and observed the animation frame by
+  frame, including a paused mid-flight frame, to tune the easing and fade timing.
+- **Attribution:** updated `THIRD_PARTY.md` and `site/README.md` with the SVG Repo sources.
+
+### Verification
+
+- Playwright and Chromium: no console errors, fly element and clipboard flash appear in the
+  expected sequence, page height stays constant, all assets load.
+- Test screenshots and preview files removed from the workspace.
+
+### Next up
+
+- Publish `site/`, then resume M2-00.
+
+---
+
 ## 2026-12-07 — Hero artwork cleanup, live preview motion, final copy
 
 **Scope:** the user called the posterized hero too torn and asked for an award winning

@@ -75,8 +75,10 @@ inline SVG paths animated in CSS.
 - `assets/app-icon.png` is the favicon, the apple touch icon and the source for the app icon.
 - The app logos in the marquee come from Simple Icons (CC0 1.0), fetched from the jsDelivr
   package and inlined as SVG so each one can take its brand color.
-- The Windows, Apple and Linux symbols in the platform row are inline SVG (Linux from Simple
-  Icons, CC0 1.0).
+- The Windows, Apple and Linux symbols in the platform row and download buttons are inline
+  SVG from SVG Repo: `windows-501427`, `apple-506383` and `linux-503411`, used under the
+  SVG Repo License. The macOS pointing hand in the interactive preview is SVG Repo
+  `hand-95362` styled with a white fill and dark outline.
 
 ## Notes
 
@@ -84,7 +86,9 @@ inline SVG paths animated in CSS.
   to a real list or backend when one exists; it does not store addresses anywhere today.
 - The "Buy" button is a placeholder until Paddle checkout is configured (M2-16).
 - Both palette demos are UI simulations with sample clipboard items; neither accesses a
-  real clipboard. The hero preview cycles its selection with a moving cursor and a paste
-  confirmation toast. It pauses permanently on focus or pointerdown, respects reduced
-  motion, and never changes the page height.
+  real clipboard. The hero preview moves a macOS hand cursor onto a row, clicks it, flies a
+  ghost of the row text to the clipboard icon, flashes that icon and shows "Copied to
+  clipboard". It pauses permanently on focus or pointerdown, respects reduced motion,
+  cycles only the top five rows so the cursor never touches the footer, and never changes
+  the page height.
 - Copy on this page contains no em dashes, no kicker labels and no promotional badges.
