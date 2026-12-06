@@ -75,10 +75,10 @@ inline SVG paths animated in CSS.
 - `assets/app-icon.png` is the favicon, the apple touch icon and the source for the app icon.
 - The app logos in the marquee come from Simple Icons (CC0 1.0), fetched from the jsDelivr
   package and inlined as SVG so each one can take its brand color.
-- The Windows, Apple and Linux symbols in the platform row and download buttons are inline
-  SVG from SVG Repo: `windows-501427`, `apple-506383` and `linux-503411`, used under the
-  SVG Repo License. The macOS pointing hand in the interactive preview is SVG Repo
-  `hand-95362` styled with a white fill and dark outline.
+- The Windows and Apple symbols in the platform row and download buttons are inline SVG
+  from SVG Repo (`windows-501427`, `apple-506383`). Linux uses the supplied
+  `logo/linux-svgrepo-com.svg` inlined as a multicolor mark. The macOS pointing hand in the
+  interactive preview is SVG Repo `hand-95362` styled with a white fill and dark outline.
 
 ## Notes
 

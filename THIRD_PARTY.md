@@ -111,8 +111,9 @@ posterized and dithered locally. The birds and glass overlays are original SVG/C
 
 The landing page app marquee uses icons from Simple Icons, released under CC0 1.0. The
 Windows, macOS and Linux platform marks and the macOS pointing hand cursor come from SVG
-Repo under the SVG Repo License: `windows-501427`, `apple-506383`, `linux-503411` and
-`hand-95362`. All SVG paths are inlined in `site/index.html`. The favicon and app icon use
+Repo under the SVG Repo License: `windows-501427`, `apple-506383` and `hand-95362`. Linux
+uses the supplied `logo/linux-svgrepo-com.svg`, also from SVG Repo. All SVG paths are inlined
+in `site/index.html`. The favicon and app icon use
 the project's own supplied app icon, and the nav and footer wordmark is cropped from the
 project's own `logo/main-logo-1-Photoroom.png`.
 
