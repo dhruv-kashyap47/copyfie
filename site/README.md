@@ -54,11 +54,17 @@ moving specular sheen, and `prefers-reduced-transparency` falls back to solid bl
 
 ## Hero artwork
 
-`assets/hero-sunflowers.webp` is derived from Unsplash photo
-`photo-1598920710727-e6c74781538c` (sunflower field under a blue sky). It was resized,
-saturation and contrast adjusted, posterized and Floyd Steinberg dithered locally to match
-the stylized reference look. Used under the Unsplash License. The birds are original inline
-SVG paths animated in CSS.
+`assets/hero-sunflowers.webp` is a local composite of three Unsplash photos used under the
+Unsplash License:
+
+- base field and sky: `photo-1595332497907-f1c391287c28`
+- close-up sunflower right: `photo-1610358025593-b58c5323fea7`
+- close-up sunflower left: `photo-1594616647927-2382fe456b07`
+
+The close-ups were cut out with GrabCut, sky and cloud remnants removed by hue mask,
+composited, then saturation and contrast adjusted, posterized and Floyd Steinberg dithered
+to match the stylized reference look. The birds are original inline SVG paths animated in
+CSS.
 
 ## Notes
 

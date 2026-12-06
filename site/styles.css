@@ -173,7 +173,7 @@ body.scrolled .nav-pill {
   position: relative;
   min-height: 100svh;
   overflow: hidden;
-  background: linear-gradient(155deg, #12347c 0%, #1d4ed8 32%, #3b82f6 58%, #67c7f5 100%);
+  background: linear-gradient(180deg, #12347c 0%, #1d4ed8 45%, #173f9e 78%, #0f2a63 100%);
   color: #fff;
   padding: 9.5rem 1.5rem 4rem;
   isolation: isolate;
@@ -183,27 +183,28 @@ body.scrolled .nav-pill {
   position: absolute; inset: 0;
   width: 100%; height: 100svh;
   object-fit: cover;
-  object-position: center 58%;
+  object-position: center 50%;
 }
 .hero-wash {
   position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(5,45,120,.34) 0%, rgba(12,70,150,.10) 38%, rgba(6,30,90,.10) 62%, rgba(5,24,70,.38) 100%),
+    linear-gradient(180deg, rgba(5,45,120,.34) 0%, rgba(12,70,150,.08) 36%, rgba(6,30,90,.12) 56%, rgba(5,24,70,.48) 100%),
     radial-gradient(110% 80% at 50% 32%, transparent 38%, rgba(8,26,80,.26) 100%);
 }
-.bird-flock { position: absolute; inset: 0; overflow: hidden; }
-.bird-flock svg {
-  position: absolute; top: 20%; left: 0;
-  width: 200%; height: 60%;
-  animation: birdDrift 90s linear infinite;
-}
-.bird-flock-b svg { top: 12%; animation-duration: 132s; animation-delay: -40s; opacity: .62; }
+.bird-flock { position: absolute; pointer-events: none; }
+.bird-flock-a { left: 5%; top: 27%; width: min(21vw, 250px); }
+.bird-flock-b { left: 10%; top: 18%; width: min(13vw, 155px); opacity: .6; }
+.bird-flock svg { width: 100%; height: auto; overflow: visible; animation: birdBob 7s ease-in-out infinite; }
+.bird-flock-b svg { animation-duration: 11s; animation-delay: -3.5s; }
 .bird-flock path {
   fill: none; stroke: #0a2f63; stroke-width: 2;
-  stroke-linecap: round; opacity: .72;
+  stroke-linecap: round; opacity: .75;
   vector-effect: non-scaling-stroke;
 }
-@keyframes birdDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes birdBob {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(16px, -6px); }
+}
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(120% 85% at 50% 35%, transparent 40%, rgba(8,24,70,.18) 100%);
@@ -239,6 +240,11 @@ body.scrolled .nav-pill {
   max-width: 62rem; margin: 0 auto;
   display: flex; flex-direction: column; align-items: center;
   text-align: center;
+}
+.hero-inner::before {
+  content: ""; position: absolute; inset: -7rem -4vw -5rem; z-index: -1;
+  background: radial-gradient(58% 52% at 50% 38%, rgba(6,32,92,.26), transparent 72%);
+  pointer-events: none;
 }
 .hero-eyebrow {
   display: inline-block;
@@ -293,8 +299,11 @@ body.scrolled .nav-pill {
 }
 .hero-platforms span { display: inline-flex; align-items: center; gap: .4rem; }
 .hero-platforms .icon { width: 1rem; height: 1rem; }
-.hero h1 { text-shadow: 0 2px 26px rgba(4,28,80,.3); }
-.hero-eyebrow, .hero-sub, .hero-trust, .hero-platforms { text-shadow: 0 1px 10px rgba(4,28,80,.4); }
+.hero h1 { text-shadow: 0 2px 26px rgba(4,28,80,.35); }
+.hero-eyebrow, .hero-sub { text-shadow: 0 1px 10px rgba(4,28,80,.45); }
+.hero-trust, .hero-platforms {
+  text-shadow: 0 1px 3px rgba(3,18,55,.9), 0 2px 14px rgba(3,18,55,.7);
+}
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 

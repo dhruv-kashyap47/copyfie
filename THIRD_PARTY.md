@@ -103,8 +103,10 @@ Inter is a self-hosted Latin-subset variable WOFF2 in `src/assets/fonts/` (33 KB
 landing page fonts are self-hosted in `site/assets/`; no network request is made at runtime.
 macOS uses the system SF stack first; Windows/Linux use Inter in the app.
 
-The landing page hero photo in `site/assets/hero-sunflowers.webp` is derived from Unsplash
-photo `photo-1598920710727-e6c74781538c` under the Unsplash License. It was resized,
+The landing page hero in `site/assets/hero-sunflowers.webp` is a local composite of three
+Unsplash photos under the Unsplash License: `photo-1595332497907-f1c391287c28` (base field
+and sky), `photo-1610358025593-b58c5323fea7` (right sunflower) and
+`photo-1594616647927-2382fe456b07` (left sunflower). The images were cut out, composited,
 posterized and dithered locally. The birds and glass overlays are original SVG/CSS.
 
 ## 4. License policy

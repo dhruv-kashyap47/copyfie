@@ -1108,4 +1108,31 @@ effect, no em dashes and no promotional badges.
 
 - Publish `site/` once domain, email and installer URLs are confirmed, then resume M2-00.
 
+---
+
+## 2026-12-06 — Landing hero composition fix
+
+**Scope:** compare the reference and our hero side by side and rebuild the artwork.
+
+### Done
+
+- Replaced the pale sky strip with a denser field photo (`photo-1595332497907-f1c391287c28`)
+  and composited two close-up sunflowers cut out with GrabCut (`photo-1610358025593-b58c5323fea7`
+  right, `photo-1594616647927-2382fe456b07` left). Sky and cloud fragments were removed with
+  hue masks plus connected component filtering.
+- Re-cropped to a 16:10 safe area so the horizon sits below the headline and the close-ups
+  stay inside the frame on typical desktop aspect ratios. Added a stronger blue wash and a
+  radial scrim behind the text for contrast.
+- Moved the birds into a small flock at the upper left with a gentle bob, matching the
+  reference placement and keeping them clear of the copy.
+
+### Verification
+
+- Chromium screenshots at 1280 x 900: no console errors, no sky halos, both corner flowers
+  visible, hero window opaque, liquid glass CTA still refracting the photo.
+
+### Next up
+
+- Publish `site/`, then resume M2-00.
+
 
