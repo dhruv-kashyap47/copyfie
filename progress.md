@@ -1135,4 +1135,46 @@ effect, no em dashes and no promotional badges.
 
 - Publish `site/`, then resume M2-00.
 
+---
+
+## 2026-12-07 — Landing page polish: no kickers, stable layout, logo, marquee
+
+**Scope:** final cleanup pass requested after reviewing the rendered page.
+
+### Done
+
+- **Removed every kicker label:** the hero eyebrow, Try it, Features, How it works,
+  Private by default, Made to fit, Learn, The difference, Pricing, FAQs and Get started.
+  Removed the related CSS. Headings now lead each section on their own.
+- **Removed the proof stat grid:** 30 MB, 37 ms, 3 devices and 0 bytes are gone. The app
+  marquee now stands on its own.
+- **Fixed the blue slab and the page movement:** the hero photo now covers the full hero
+  height instead of stopping at 100svh, so there is no flat blue band under it. Removed the
+  hero auto typing and locked both palette result areas to a fixed height, so search results
+  can no longer change the page height. Verified hero height and document height stay
+  identical before and after filtering.
+- **Brighter sky:** rebalanced the image brightness, saturation and contrast, and reduced
+  the dark blue wash and radial scrim.
+- **Real Linux icon:** replaced the rough penguin with the Simple Icons Tux path.
+- **Brand logo:** used the supplied transparent `logo/main-logo-1-Photoroom.png`, cropped to
+  a tight wordmark and placed it in a dark purple-tinted pill island inside the floating nav,
+  plus the same lockup in the footer. The island gradient and ring pick up the wordmark glow
+  so the logo sits in the dynamic island instead of on a hard black block.
+  `logo/app-icon.png` is now the favicon and apple touch icon.
+- **App marquee:** replaced the text list with real brand marks from Simple Icons (VS Code,
+  Safari, Chrome, Figma, Slack, Notion, GitHub, Discord, Spotify, Linear, Obsidian, Raycast)
+  in white pill chips with brand colored logo tiles. Inline SVG so each mark takes its brand
+  color, and the row pauses on hover.
+
+### Verification
+
+- Chromium: no console errors, hero exactly fills its section with no blue band, 24 marquee
+  chips render (12 duplicated for the loop), nav and footer wordmark load, favicon points at
+  the app icon, zero kicker elements and zero stat elements remain.
+- Filtering the hero search leaves both hero height and document height unchanged.
+
+### Next up
+
+- Publish `site/`, then resume M2-00.
+
 

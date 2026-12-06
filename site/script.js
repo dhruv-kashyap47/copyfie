@@ -149,7 +149,6 @@
   /* ---------- Live hero palette ---------- */
   const heroSearch = document.getElementById("hero-search");
   const heroResults = document.getElementById("hero-results");
-  let typingStopped = false;
 
   const renderHero = function () {
     const query = heroSearch.value.trim().toLowerCase();
@@ -170,65 +169,7 @@
   };
 
   heroSearch.addEventListener("input", renderHero);
-  heroSearch.addEventListener("focus", function () { typingStopped = true; });
-  heroSearch.addEventListener("pointerdown", function () { typingStopped = true; });
   renderHero();
-
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const phrases = ["design", "report", "spec", "hello"];
-    let phraseIndex = 0, charIndex = 0, deleting = false;
-    const type = function () {
-      if (typingStopped) return;
-      const target = phrases[phraseIndex];
-      if (!deleting) {
-        charIndex += 1;
-        heroSearch.value = target.slice(0, charIndex);
-        if (charIndex === target.length) {
-          deleting = true;
-          setTimeout(type, 1400);
-          return;
-        }
-        setTimeout(type, 115);
-      } else {
-        charIndex -= 1;
-        heroSearch.value = target.slice(0, charIndex);
-        if (charIndex === 0) {
-          deleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
-          setTimeout(type, 550);
-          return;
-        }
-        setTimeout(type, 55);
-      }
-      renderHero();
-    };
-    setTimeout(type, 1600);
-  }
-
-  /* ---------- Animated proof counters ---------- */
-  const counters = document.querySelectorAll(".stat-value [data-count]");
-  if ("IntersectionObserver" in window) {
-    const countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countObserver.unobserve(entry.target);
-        const target = Number(entry.target.dataset.count);
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          entry.target.textContent = String(target);
-          return;
-        }
-        const start = performance.now();
-        const step = function (now) {
-          const progress = Math.min((now - start) / 900, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          entry.target.textContent = String(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (counter) { countObserver.observe(counter); });
-  }
 
   /* ---------- Pricing switch ---------- */
   const planButtons = document.querySelectorAll(".plan-switch button");

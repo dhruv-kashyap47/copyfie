@@ -4,15 +4,16 @@ A self-contained, dependency-free static landing page for Copyfie. It takes the 
 and feel of `https://meetribbon.app` (floating pill nav, editorial serif hero, live demo,
 feature cards, pricing card, FAQ, dark download section, detailed footer) and pushes it
 further with an interactive hero, a rich posterized sky, animated birds, a real liquid-glass
-button, animated proof stats and a comparison table.
+button, a real brand logo marquee and a comparison table.
 
 ## Contents
 
 - `index.html`: markup, SEO metadata, Open Graph tags and JSON-LD (software + FAQ)
 - `styles.css`: all styling, responsive rules and reduced-motion support
 - `script.js`: live palette demos, pointer-driven glass highlight, device/price switcher,
-  FAQ, nav, scroll reveal and animated counters
-- `assets/`: app icon, self-hosted fonts, posterized hero photo, palette/settings screenshots
+  FAQ, nav and scroll reveal
+- `assets/`: app icon and favicon, wordmark, self-hosted fonts, posterized hero photo,
+  palette/settings screenshots
 
 No build step, no npm packages, no runtime dependencies. Open `index.html` directly or serve
 the folder as static files.
@@ -66,11 +67,23 @@ composited, then saturation and contrast adjusted, posterized and Floyd Steinber
 to match the stylized reference look. The birds are original inline SVG paths animated in
 CSS.
 
+## Brand assets
+
+- `assets/copyfie-logo.webp` is cropped from the supplied transparent
+  `logo/main-logo-1-Photoroom.png` and shown inside a dark, purple-tinted pill island in the
+  floating nav and the footer. The island gradient and ring are tuned to the wordmark glow.
+- `assets/app-icon.png` is the favicon, the apple touch icon and the source for the app icon.
+- The app logos in the marquee come from Simple Icons (CC0 1.0), fetched from the jsDelivr
+  package and inlined as SVG so each one can take its brand color.
+- The Windows, Apple and Linux symbols in the platform row are inline SVG (Linux from Simple
+  Icons, CC0 1.0).
+
 ## Notes
 
 - The "Notify me" form opens the visitor's email client with a prefilled message. Wire it
   to a real list or backend when one exists; it does not store addresses anywhere today.
 - The "Buy" button is a placeholder until Paddle checkout is configured (M2-16).
 - Both palette demos are UI simulations with sample clipboard items; neither accesses a
-  real clipboard. The hero demo stops auto typing as soon as the visitor focuses it.
-- Copy on this page contains no em dashes and no promotional badges.
+  real clipboard. The hero palette is interactive but does not animate on its own, so the
+  page never shifts while it is being read.
+- Copy on this page contains no em dashes, no kicker labels and no promotional badges.

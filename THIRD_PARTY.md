@@ -109,6 +109,11 @@ and sky), `photo-1610358025593-b58c5323fea7` (right sunflower) and
 `photo-1594616647927-2382fe456b07` (left sunflower). The images were cut out, composited,
 posterized and dithered locally. The birds and glass overlays are original SVG/CSS.
 
+The landing page app marquee and Linux platform symbol use icons from Simple Icons, which
+are released under CC0 1.0. The SVG paths are inlined in `site/index.html`. The favicon and
+app icon use the project's own supplied app icon, and the nav and footer wordmark is cropped
+from the project's own `logo/main-logo-1.png`.
+
 ## 4. License policy
 
 - Allowed: **MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, CC0-1.0,
