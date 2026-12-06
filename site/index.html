@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Copyfie — Everything you copy, right where you need it</title>
+  <meta name="description" content="Copyfie quietly remembers everything you copy — text, images and files — and brings it back with one keystroke. Local-first, private by default, pay once." />
+  <meta name="keywords" content="clipboard manager, clipboard history, clipboard manager Windows, clipboard manager Mac, Linux clipboard, copy paste, text snippet manager, private clipboard" />
+  <link rel="canonical" href="https://copyfie.app/" />
+  <link rel="icon" href="assets/app-icon.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Copyfie — Everything you copy, right where you need it" />
+  <meta property="og:description" content="A private, local-first clipboard manager for Windows, macOS and Linux. Copy anything. Paste anywhere. Pay once." />
+  <meta property="og:url" content="https://copyfie.app/" />
+  <meta property="og:site_name" content="Copyfie" />
+  <meta property="og:image" content="https://copyfie.app/assets/app-icon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copyfie — Everything you copy, right where you need it" />
+  <meta name="twitter:description" content="A private, local-first clipboard manager for Windows, macOS and Linux. Pay once." />
+
+  <link rel="preload" href="assets/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Copyfie",
+    "description": "A private, local-first clipboard manager for Windows, macOS and Linux. Copy anything, paste anywhere.",
+    "url": "https://copyfie.app/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10+, macOS 12+, Linux (X11)",
+    "publisher": { "@type": "Organization", "name": "Copyfie", "url": "https://copyfie.app/" },
+    "offers": [{ "@type": "Offer", "price": "15", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "description": "One-time purchase, 3 devices, free v1.x updates" }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is Copyfie?","acceptedAnswer":{"@type":"Answer","text":"Copyfie is a clipboard manager that keeps everything you copy in a searchable local history. Press one hotkey, find what you need, and paste it into any app."}},
+      {"@type":"Question","name":"Does Copyfie send my clipboard to the cloud?","acceptedAnswer":{"@type":"Answer","text":"No. Your clipboard history lives in a local SQLite database on your device. There is no account, no sync server and no telemetry."}},
+      {"@type":"Question","name":"Will Copyfie store my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Copyfie checks concealed-clipboard markers from password managers and skips those copies before reading the payload. You can also block any app from being captured."}},
+      {"@type":"Question","name":"Which platforms does Copyfie support?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 or later, macOS 12 or later, and Linux on X11. Wayland copy-only support is planned."}},
+      {"@type":"Question","name":"How does the 14-day trial work?","acceptedAnswer":{"@type":"Answer","text":"Every feature is available for 14 days from first launch, with no account or card. After that, capture continues but the palette shows the 25 most recent text items until you unlock."}},
+      {"@type":"Question","name":"How does licensing work?","acceptedAnswer":{"@type":"Answer","text":"One payment covers all features and three devices, with free updates throughout v1.x. Your key arrives by email and is verified offline."}},
+      {"@type":"Question","name":"What happens to my history after the trial?","acceptedAnswer":{"@type":"Answer","text":"Nothing is deleted. Capture keeps working and you can still clear history at any time; the full history view unlocks with a license."}},
+      {"@type":"Question","name":"Does Copyfie slow down my computer?","acceptedAnswer":{"@type":"Answer","text":"No. The capture core idles near zero CPU and about 30 MB of memory. The palette window is destroyed after inactivity and rebuilt on demand."}},
+      {"@type":"Question","name":"Can I change the hotkey?","acceptedAnswer":{"@type":"Answer","text":"Yes. The default is Ctrl/Cmd+Shift+Space. If it is already taken, Copyfie detects the conflict on first run and lets you record a replacement."}},
+      {"@type":"Question","name":"What is the refund policy?","acceptedAnswer":{"@type":"Answer","text":"The 14-day trial is the refund window. If you are double-charged, never receive your key, or hit a pricing error, contact support within 7 days and we will fix it."}}
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5a1 1 0 0 1 1.5-.87l9 6.5a1 1 0 0 1 0 1.74l-9 6.5A1 1 0 0 1 8 18.5z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6 10 2.7 2.7L14.5 7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 1.5 3.5 4v4.7c0 4 2.7 7.6 6.5 8.6 3.8-1 6.5-4.6 6.5-8.6V4L10 1.5Z" fill="currentColor"/><path d="m7 10 2 2 4-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M6 3.25 10.75 8 6 12.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 5 3 3v2H7v-2l3-3-1-5Zm3 10v7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="9.5" r="1.7" fill="currentColor"/><path d="m4 17 5-5 3 3 3-3 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h4M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 13h6l-1 9 9-11h-6l1-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v6.9H3zm8.7-1.3L21 3v9h-9.3zM3 12.7h7.5v6.9L3 18.5zm8.7 0H21V21l-9.3-1.3z" fill="currentColor"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.1 9.3.8 1.1 1.7 2.3 2.9 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.6-3.9zM14.3 6.5c.7-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path d="M11.9 2c-2.1 0-3.4 1.8-3.3 4.1-.1 1.6.4 2.7 1.3 3.6-.9 1.7-2.7 4-3.2 6.5-.4 2 .1 3.5 1.4 4.4 1.1.8 2.6.9 3.9.4 1.2-.5 2.1-1.5 2.7-2.6.6 1.1 1.5 2.1 2.7 2.6 1.3.5 2.8.4 3.9-.4 1.3-.9 1.8-2.4 1.4-4.4-.5-2.5-2.3-4.8-3.2-6.5.9-.9 1.4-2 1.3-3.6C18.3 3.8 17 2 14.9 2c-.7 0-1.4.2-1.9.6-.5-.4-1.2-.6-1.9-.6Z" fill="currentColor"/><circle cx="9.8" cy="6.2" r="1" fill="#fff"/><circle cx="15" cy="6.2" r="1" fill="#fff"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 13.8 9l6.7 1.8-6.7 1.8L12 19.3l-1.8-6.7L3.5 10.8 10.2 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 6.5a2.5 2.5 0 1 0-2.5 2.5H9zm0 0v11m0 0H6.5A2.5 2.5 0 1 1 9 15m6-8.5A2.5 2.5 0 1 1 17.5 9H15zm0 0v11m0 0h2.5A2.5 2.5 0 1 1 15 15m-6 0h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- Floating nav -->
+  <header class="site-header" id="top">
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Copyfie home">
+        <img src="assets/app-icon.png" alt="" width="28" height="28" />
+        <span>Copyfie</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+      </div>
+      <a class="nav-cta" href="#download">
+        <svg class="icon"><use href="#i-download" /></svg>
+        <span>Download</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="icon icon-open"><use href="#i-menu" /></svg>
+        <svg class="icon icon-close"><use href="#i-close" /></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow hero-glow-a"></div>
+        <div class="hero-glow hero-glow-b"></div>
+        <div class="hero-grid"></div>
+        <div class="float-card float-card-1"><span class="fc-dot"></span><span>https://docs/spec.md</span></div>
+        <div class="float-card float-card-2"><span class="fc-avatar">S</span><span>Thanks, that works!</span></div>
+        <div class="float-card float-card-3"><span class="fc-badge">⌘ ⇧ Space</span><span>Paste anywhere</span></div>
+        <div class="float-card float-card-4"><svg class="icon"><use href="#i-image" /></svg><span>3 images</span></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="eyebrow hero-eyebrow">Copy anything. Paste anywhere.</div>
+        <h1>Everything you copy,<br /><em>right where you need it.</em></h1>
+        <p class="hero-sub">
+          Copyfie quietly remembers everything you copy — text, images and files —<br class="desktop-only" />
+          then brings it back with one keystroke. Local-first, private by default.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-glass btn-lg" href="#download">
+            <svg class="icon"><use href="#i-download" /></svg>
+            <span>Download for free</span>
+          </a>
+          <a class="btn btn-play" href="#demo" aria-label="See the live demo">
+            <svg class="icon"><use href="#i-play" /></svg>
+          </a>
+        </div>
+        <p class="hero-trust">
+          <svg class="icon"><use href="#i-shield" /></svg>
+          No account · No cloud · Your clipboard never leaves your device
+        </p>
+        <div class="hero-platforms">
+          <span><svg class="icon"><use href="#i-windows" /></svg> Windows</span>
+          <span><svg class="icon"><use href="#i-apple" /></svg> macOS</span>
+          <span><svg class="icon"><use href="#i-linux" /></svg> Linux</span>
+        </div>
+      </div>
+
+      <div class="hero-shot" aria-hidden="true">
+        <img src="assets/palette-light.png" alt="Copyfie palette" />
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section id="demo" class="section demo-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Try it</p>
+          <h2 class="serif">What is Copyfie?</h2>
+          <p class="lead">The clipboard you wish your computer shipped with. Type to find anything you've copied — right here, in this page.</p>
+        </div>
+
+        <div class="demo-card reveal">
+          <div class="demo-chrome">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span>Copyfie</span>
+            <span class="demo-hint">Live demo</span>
+          </div>
+          <div class="demo-body">
+            <label class="demo-search">
+              <svg class="icon"><use href="#i-search" /></svg>
+              <input id="demo-input" type="search" placeholder="Search everything you've copied…" autocomplete="off" aria-label="Search the demo clipboard history" />
+              <kbd>⌘ ⇧ Space</kbd>
+            </label>
+            <div class="demo-filters" role="tablist" aria-label="Filter demo results">
+              <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button data-filter="text" role="tab" aria-selected="false">Text</button>
+              <button data-filter="image" role="tab" aria-selected="false">Images</button>
+              <button data-filter="files" role="tab" aria-selected="false">Files</button>
+            </div>
+            <ul class="demo-results" id="demo-results" aria-live="polite"></ul>
+            <div class="demo-toast" id="demo-toast" role="status">Copied to clipboard</div>
+          </div>
+        </div>
+        <p class="demo-footnote">This is an interactive preview. The real app captures from every app on your computer.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section features-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2 class="serif">A small app that remembers everything.</h2>
+          <p class="lead">No cloud, no account, no busywork. Just your clipboard, exactly where you left it.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-clock" /></svg></div>
+            <h3>Unlimited history</h3>
+            <p>Every copy is kept for 30 days by default — or forever, if you prefer. Pinned items never expire.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-search" /></svg></div>
+            <h3>Instant search</h3>
+            <p>Filter thousands of items as you type, then get authoritative full-text results in under 50 ms.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-command" /></svg></div>
+            <h3>One-key paste</h3>
+            <p>Press the hotkey, pick a result, hit Enter. Copyfie restores focus and pastes into any app.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-pin" /></svg></div>
+            <h3>Pin what matters</h3>
+            <p>Keep addresses, snippets and boilerplate at the top of your palette, always one keystroke away.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-image" /></svg></div>
+            <h3>Images &amp; files too</h3>
+            <p>Not just text. Screenshots, images and file selections are captured, thumbnailed and searchable.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-lock" /></svg></div>
+            <h3>Privacy gate</h3>
+            <p>Password-manager copies are detected and skipped before their contents are ever read.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split feature: visual + copy -->
+    <section class="section split-section" id="how">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="serif">Open. Find. Paste. Done.</h2>
+          <p>Copyfie lives in your menu bar or tray. Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> and the palette appears under your cursor — already populated, already focused.</p>
+          <p>Type a few letters. Press Enter. The window disappears and your text lands in the app you were using, exactly where you left it.</p>
+          <ul class="check-list">
+            <li><svg class="icon"><use href="#i-check" /></svg> No waiting for the database — cached rows paint instantly</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Focus is restored before the paste keystroke is sent</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Your own paste is suppressed, so it never duplicates</li>
+          </ul>
+        </div>
+        <div class="split-visual reveal">
+          <div class="visual-frame">
+            <img src="assets/palette-selected.png" alt="Copyfie palette with a selected result" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tinted feature band -->
+    <section class="section band-section">
+      <div class="container split split-reverse">
+        <div class="split-visual reveal">
+          <div class="visual-frame">
+            <img src="assets/palette-dark.png" alt="Copyfie palette in dark mode" loading="lazy" />
+          </div>
+        </div>
+        <div class="split-copy reveal">
+          <p class="eyebrow">Private by default</p>
+          <h2 class="serif">Your clipboard is nobody else's business.</h2>
+          <p>There is no account to create and no server to trust. Everything stays in a local SQLite database on your machine, with secure deletion enabled.</p>
+          <ul class="check-list">
+            <li><svg class="icon"><use href="#i-check" /></svg> No telemetry, no analytics, no clipboard uploads</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Blocklist any app you don't want captured</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Concealed clipboard markers are respected</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Clear your history at any time, even while locked</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings section -->
+    <section class="section split-section">
+      <div class="container split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">Made to fit</p>
+          <h2 class="serif">Quiet on your desktop. Exactly how you like it.</h2>
+          <p>Switch between light, dark and system themes. Record your own hotkey. Choose how long history is kept, pause capture when you need to, and decide how long the palette stays warm.</p>
+          <p>The palette lives in 25 MB when it's asleep and rebuilds in under 100 ms when you need it.</p>
+          <a class="text-link" href="#download">See all settings <svg class="icon"><use href="#i-arrow" /></svg></a>
+        </div>
+        <div class="split-visual reveal">
+          <div class="visual-frame visual-frame-settings">
+            <img src="assets/settings-light.png" alt="Copyfie settings window" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn -->
+    <section id="learn" class="section learn-section">
+      <div class="container learn-grid">
+        <div class="learn-intro reveal">
+          <p class="eyebrow">Learn</p>
+          <h2 class="serif">Everything you want to know.</h2>
+          <p>Copyfie is a clipboard manager: a small utility that remembers what you copy so you can find it again later. Here are the answers to the things people usually ask first.</p>
+          <p class="learn-more">Still curious? <a href="#faq">Read the full FAQ</a></p>
+        </div>
+        <ul class="learn-list">
+          <li><a href="#faq"><span><strong>What is a clipboard manager?</strong><small>A short answer, without the jargon.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
+          <li><a href="#faq"><span><strong>Is my clipboard stored in the cloud?</strong><small>No. Here's how local-first actually works.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
+          <li><a href="#faq"><span><strong>Does it capture passwords?</strong><small>How concealed clipboard markers are handled.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
+          <li><a href="#faq"><span><strong>Windows, macOS or Linux?</strong><small>What is supported today and what is coming.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
+          <li><a href="#faq"><span><strong>How does the trial work?</strong><small>14 days, every feature, no card.</small></span><svg class="icon"><use href="#i-arrow" /></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section pricing-section">
+      <div class="container-narrow">
+        <div class="section-head center">
+          <p class="eyebrow">Pricing</p>
+          <h2 class="serif">Pay once. Keep it forever.</h2>
+          <p class="lead">One license covers every feature and up to three devices. Free updates throughout v1.x.</p>
+        </div>
+        <article class="price-card reveal">
+          <div class="price-head">
+            <h3>Copyfie</h3>
+            <span class="trial-pill">14-day free trial</span>
+          </div>
+          <p class="price-sub">A one-time purchase for all of your devices.</p>
+
+          <div class="plan-switch" role="tablist" aria-label="Choose number of devices">
+            <button data-plan="1" data-price="12" role="tab" aria-selected="false">1 device</button>
+            <button class="active" data-plan="3" data-price="15" role="tab" aria-selected="true">3 devices</button>
+            <button data-plan="5" data-price="29" role="tab" aria-selected="false">5 devices</button>
+          </div>
+
+          <div class="price-amount">
+            <span class="price-value">$15</span>
+            <span class="price-currency">USD</span>
+          </div>
+          <p class="price-note">Pay once · no subscription · no account required</p>
+
+          <ul class="price-features">
+            <li><svg class="icon"><use href="#i-check" /></svg> Every feature, unlocked from day one</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Use it on 3 devices you own</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Free updates for all of v1.x</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> License key by email, verified offline</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> 14-day trial with no card or account</li>
+            <li><svg class="icon"><use href="#i-check" /></svg> Move your license between devices anytime</li>
+          </ul>
+
+          <div class="price-actions">
+            <button class="btn btn-dark btn-block" id="buy-button" type="button">Buy Copyfie · $15 USD</button>
+            <a class="btn btn-outline btn-block" href="#download">
+              <svg class="icon"><use href="#i-download" /></svg> Download the trial
+            </a>
+          </div>
+          <p class="price-fine">
+            <svg class="icon"><use href="#i-lock" /></svg> Secure checkout powered by Paddle · Taxes calculated at checkout
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQs</p>
+          <h2 class="serif">Questions, answered.</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-col">
+            <details open>
+              <summary>What is Copyfie?<span></span></summary>
+              <p>Copyfie is a clipboard manager that keeps everything you copy in a searchable local history. Press one hotkey, find what you need, and paste it into any app.</p>
+            </details>
+            <details>
+              <summary>Does Copyfie send my clipboard to the cloud?<span></span></summary>
+              <p>No. Your clipboard history lives in a local SQLite database on your device. There is no account, no sync server and no telemetry.</p>
+            </details>
+            <details>
+              <summary>Will Copyfie store my passwords?<span></span></summary>
+              <p>No. Copyfie checks concealed-clipboard markers from password managers and skips those copies before reading the payload. You can also block any app from being captured.</p>
+            </details>
+            <details>
+              <summary>Which platforms does Copyfie support?<span></span></summary>
+              <p>Windows 10 or later, macOS 12 or later, and Linux on X11. Wayland copy-only support is planned.</p>
+            </details>
+            <details>
+              <summary>How does the 14-day trial work?<span></span></summary>
+              <p>Every feature is available for 14 days from first launch, with no account or card. After that, capture continues but the palette shows the 25 most recent text items until you unlock.</p>
+            </details>
+          </div>
+          <div class="faq-col">
+            <details>
+              <summary>How does licensing work?<span></span></summary>
+              <p>One payment covers all features and three devices, with free updates throughout v1.x. Your key arrives by email and is verified offline.</p>
+            </details>
+            <details>
+              <summary>What happens to my history after the trial?<span></span></summary>
+              <p>Nothing is deleted. Capture keeps working and you can still clear history at any time; the full history view unlocks with a license.</p>
+            </details>
+            <details>
+              <summary>Does Copyfie slow down my computer?<span></span></summary>
+              <p>No. The capture core idles near zero CPU and about 30 MB of memory. The palette window is destroyed after inactivity and rebuilt on demand.</p>
+            </details>
+            <details>
+              <summary>Can I change the hotkey?<span></span></summary>
+              <p>Yes. The default is Ctrl/Cmd+Shift+Space. If it is already taken, Copyfie detects the conflict on first run and lets you record a replacement.</p>
+            </details>
+            <details>
+              <summary>What is the refund policy?<span></span></summary>
+              <p>The 14-day trial is the refund window. If you are double-charged, never receive your key, or hit a pricing error, contact support within 7 days and we will fix it.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section id="download" class="download-section">
+      <div class="download-inner reveal">
+        <p class="eyebrow">Get started</p>
+        <h2 class="serif">Download Copyfie.<br /><em>Remember everything.</em></h2>
+        <p>Free for 14 days, every feature included. No card, no account, no catch.</p>
+        <div class="download-buttons">
+          <a class="btn btn-light" href="#download" data-platform="windows">
+            <svg class="icon"><use href="#i-windows" /></svg> Windows
+          </a>
+          <a class="btn btn-light" href="#download" data-platform="macos">
+            <svg class="icon"><use href="#i-apple" /></svg> macOS
+          </a>
+          <a class="btn btn-light" href="#download" data-platform="linux">
+            <svg class="icon"><use href="#i-linux" /></svg> Linux
+          </a>
+        </div>
+        <p class="download-note">Installers are being prepared. Leave your email to get the first build.</p>
+        <form class="signup" id="signup-form">
+          <label class="sr-only" for="signup-email">Email address</label>
+          <input id="signup-email" type="email" name="email" placeholder="you@example.com" required />
+          <button class="btn btn-dark" type="submit">Notify me</button>
+        </form>
+        <p class="signup-status" id="signup-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/app-icon.png" alt="" width="30" height="30" />
+          <span>Copyfie</span>
+        </a>
+        <p>A private clipboard manager for Windows, macOS and Linux. Copy anything, paste anywhere.</p>
+        <p>Support: <a href="mailto:support@copyfie.app">support@copyfie.app</a></p>
+      </div>
+
+      <nav class="footer-columns" aria-label="Footer navigation">
+        <div>
+          <p class="footer-label">Product</p>
+          <a href="#features">Features</a>
+          <a href="#demo">Demo</a>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQs</a>
+        </div>
+        <div>
+          <p class="footer-label">Compare</p>
+          <a href="#faq">Clipboard history</a>
+          <a href="#faq">Text expander</a>
+          <a href="#faq">Snippet manager</a>
+          <a href="#faq">Windows clipboard</a>
+          <a href="#faq">Mac clipboard</a>
+        </div>
+        <div>
+          <p class="footer-label">Resources</p>
+          <a href="#learn">Guides</a>
+          <a href="#faq">Shortcuts</a>
+          <a href="#faq">Privacy</a>
+          <a href="#faq">Security</a>
+          <a href="#faq">Changelog</a>
+        </div>
+        <div>
+          <p class="footer-label">Company</p>
+          <a href="#faq">License</a>
+          <a href="#faq">Terms</a>
+          <a href="#faq">Privacy policy</a>
+          <a href="#faq">Refunds</a>
+          <a href="mailto:support@copyfie.app">Contact</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 Copyfie · Windows 10+ · macOS 12+ · Linux X11</p>
+        <p>Built quietly, for people who copy a lot.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1024,3 +1024,43 @@ The +7.1 KB bundle is the two inlined settings wordmark PNGs; still under 50 KB.
 ### Next up
 
 - **Stop here per instruction.** No new feature work.
+
+---
+
+## 2026-12-06 — Landing page (partial M2-02, requested out of order)
+
+**Scope:** publishable marketing landing page first, modeled closely on `https://meetribbon.app`.
+The user explicitly asked for this before continuing M2 development.
+
+### Done
+
+- Added a self-contained static site in `site/` — `index.html`, `styles.css`, `script.js`,
+  `assets/`, `README.md`. No build step or dependencies; deploy the folder as-is.
+- Structure mirrors the reference: floating pill nav (shrinks on scroll), editorial serif
+  hero over a blue gradient with floating clipboard cards, interactive "live palette" demo,
+  six feature cards, two split visual sections (one tinted band), Learn list, pricing card
+  with device switcher, two-column FAQ accordion, dark download CTA, and a multi-column footer.
+- Reused real brand assets: resized app icon (256 px, 64 KB), Inter subset, palette/settings
+  screenshots. Added SEO metadata, Open Graph tags and JSON-LD (SoftwareApplication + FAQPage).
+- Interactions verified in Chromium: device switch updates price and buy label, demo search
+  and filters work, FAQ opens, nav shrinks, scroll reveals fire. No console errors.
+- `task.md`: M2-02 marked `in-progress` (landing page done; `/buy`, `/welcome`, `/restore`
+  and legal pages still pending).
+
+### Decisions
+
+- Plain HTML/CSS/JS instead of adding a framework — fastest to publish and zero toolchain.
+- CSS gradient hero instead of a stock photo: no external image license or network dependency,
+  and floating clipboard cards communicate the product better.
+- Reveal animations degrade gracefully: content is visible by default; hiding only happens
+  when an inline script marks the document as JS-capable.
+- Placeholders are honest: the notify form opens a prefilled email (no fake data capture),
+  the Buy button says checkout is coming, and downloads point at `#download` until M2-21.
+  All three are documented in `site/README.md`.
+
+### Next up
+
+- Publish `site/` to the chosen host once the domain and placeholder email/URLs are confirmed.
+- Then continue with M2 in ID order, starting at M2-00 (naming clearance).
+
+

@@ -51,7 +51,7 @@ Effort: **S** ≈ 1–3 days · **M** ≈ 1–1.5 weeks · **L** ≈ 2–3 weeks
 
 - [ ] M2-00 Naming clearance: `copyfie.app` availability/ownership, trademark search, GitHub/winget/Homebrew/package handles; lock `com.copyfie.app` and copyright line (S) — deps: none — status: todo
 - [ ] M2-01 Release gate: proprietary LICENSE, EULA, terms, privacy policy, refund policy (S) — deps: M2-00 — status: todo
-- [ ] M2-02 Marketing site: landing, pricing, product description, `/buy`, `/welcome`, `/restore`, legal pages (M) — deps: M2-00 — status: todo
+- [ ] M2-02 Marketing site: landing, pricing, product description, `/buy`, `/welcome`, `/restore`, legal pages (M) — deps: M2-00 — status: in-progress (landing page built in `site/` on 2026-12-06; remaining pages still todo)
 - [ ] M2-03 Paddle seller onboarding as Indian business/individual; submit site + pricing + policies + description (M) — deps: M2-01, M2-02 — status: todo
 - [ ] M2-04 Image capture: hash, downscale, PNG, thumbnail, atomic files (M) — deps: M1-04 — status: todo
 - [ ] M2-05 File-path capture: Windows CF_HDROP, macOS file URLs, Linux URI list (M) — deps: M2-04 — status: todo
