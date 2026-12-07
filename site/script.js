@@ -23,6 +23,21 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Hero parallax ---------- */
+  const hero = document.querySelector(".hero");
+  if (hero && window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.addEventListener("pointermove", function (event) {
+      const rect = hero.getBoundingClientRect();
+      hero.style.setProperty("--hero-px", ((event.clientX - rect.left) / rect.width - .5).toFixed(3));
+      hero.style.setProperty("--hero-py", ((event.clientY - rect.top) / rect.height - .5).toFixed(3));
+    });
+    hero.addEventListener("pointerleave", function () {
+      hero.style.setProperty("--hero-px", "0");
+      hero.style.setProperty("--hero-py", "0");
+    });
+  }
+
   /* ---------- Scroll reveal ---------- */
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -85,18 +100,25 @@
       return kindOk && textOk;
     });
 
+    let html = "";
     if (!matches.length) {
-      resultsEl.innerHTML = '<li class="demo-empty">No matches, try another search.</li>';
-      return;
+      html = '<li class="demo-empty">No matches, try another search.</li>';
+    } else {
+      html = matches.map(function (item, index) {
+        return '<li class="demo-result' + (index === 0 ? " selected" : "") + '" data-title="' + escapeHtml(item.title) + '" tabindex="0">' +
+          '<span class="result-icon">' + kindIcon(item) + "</span>" +
+          '<span class="result-main"><span class="result-title">' + escapeHtml(item.title) + "</span>" +
+          '<span class="result-meta">' + escapeHtml(item.meta) + "</span></span>" +
+          '<span class="result-key">' + (index < 9 ? index + 1 : "·") + "</span></li>";
+      }).join("");
     }
-
-    resultsEl.innerHTML = matches.map(function (item, index) {
-      return '<li class="demo-result' + (index === 0 ? " selected" : "") + '" data-title="' + escapeHtml(item.title) + '" tabindex="0">' +
-        '<span class="result-icon">' + kindIcon(item) + "</span>" +
-        '<span class="result-main"><span class="result-title">' + escapeHtml(item.title) + "</span>" +
-        '<span class="result-meta">' + escapeHtml(item.meta) + "</span></span>" +
-        '<span class="result-key">' + (index < 9 ? index + 1 : "·") + "</span></li>";
-    }).join("");
+    const fillers = Math.max(0, 8 - matches.length);
+    for (let i = 0; i < fillers; i += 1) {
+      html += '<li class="demo-result placeholder" aria-hidden="true"><span class="result-icon"></span>' +
+        '<span class="result-main"><span class="ph-line" style="width:' + (46 + (i % 3) * 12) + '%"></span>' +
+        '<span class="ph-line short" style="width:' + (26 + (i % 2) * 10) + '%"></span></span></li>';
+    }
+    resultsEl.innerHTML = html;
   };
 
   const escapeHtml = function (value) {
@@ -155,24 +177,27 @@
   const hwClipboard = document.querySelector(".hw-clipboard");
   let previewIndex = 0;
   let previewPaused = false;
+  let storyRunning = false;
 
   const activeRowCount = function () {
     return Math.min(heroResults.querySelectorAll(".hw-result").length, 5);
   };
 
+  const moveCursorTo = function (element) {
+    if (!hwCursor || !element) return;
+    const windowRect = heroWindow.getBoundingClientRect();
+    const rect = element.getBoundingClientRect();
+    const x = rect.left - windowRect.left + 14;
+    const y = rect.top - windowRect.top - 4;
+    hwCursor.classList.add("moving");
+    hwCursor.style.transform = "translate(" + x + "px, " + y + "px)";
+    setTimeout(function () { hwCursor.classList.remove("moving"); }, 620);
+  };
+
   const positionCursor = function () {
-    if (!hwCursor) return;
     const rows = heroResults.querySelectorAll(".hw-result");
     const row = rows[previewIndex % activeRowCount()];
-    if (!row) return;
-    const windowRect = heroWindow.getBoundingClientRect();
-    const footer = heroWindow.querySelector(".hw-footer");
-    const footerTop = footer ? footer.getBoundingClientRect().top : windowRect.bottom;
-    const title = row.querySelector(".hw-title") || row;
-    const titleRect = title.getBoundingClientRect();
-    const x = titleRect.left - windowRect.left + 12;
-    const y = Math.min(titleRect.top - windowRect.top - 4, footerTop - windowRect.top - 26);
-    hwCursor.style.transform = "translate(" + x + "px, " + y + "px)";
+    if (row) moveCursorTo(row.querySelector(".hw-title") || row, false);
   };
 
   const animateCopy = function (row) {
@@ -206,7 +231,7 @@
     }
     if (hwToast) {
       hwToast.classList.add("show");
-      setTimeout(function () { hwToast.classList.remove("show"); }, 1250);
+      setTimeout(function () { hwToast.classList.remove("show"); }, 1500);
     }
   };
 
@@ -216,18 +241,27 @@
       return !query || item.title.toLowerCase().indexOf(query) !== -1 || item.meta.toLowerCase().indexOf(query) !== -1;
     }).slice(0, 6);
     previewIndex = 0;
+    let html = "";
     if (!matches.length) {
-      heroResults.innerHTML = '<li class="hw-result"><span class="hw-meta">No matches, try another word.</span></li>';
-      return;
+      html = '<li class="hw-result"><span class="hw-meta">No matches, try another word.</span></li>';
+    } else {
+      html = matches.map(function (item, index) {
+        return '<li class="hw-result' + (index === 0 ? " selected" : "") + '">' +
+          '<span class="hw-icon">' + kindIcon(item) + "</span>" +
+          '<span class="hw-title">' + escapeHtml(item.title) + "</span>" +
+          '<span class="hw-meta">' + escapeHtml(item.meta) + "</span>" +
+          '<span class="hw-num">' + (index + 1) + "</span></li>";
+      }).join("");
     }
-    heroResults.innerHTML = matches.map(function (item, index) {
-      return '<li class="hw-result' + (index === 0 ? " selected" : "") + '">' +
-        '<span class="hw-icon">' + kindIcon(item) + "</span>" +
-        '<span class="hw-title">' + escapeHtml(item.title) + "</span>" +
-        '<span class="hw-meta">' + escapeHtml(item.meta) + "</span>" +
-        '<span class="hw-num">' + (index + 1) + "</span></li>";
-    }).join("");
-    positionCursor();
+    const fillers = Math.max(0, 6 - matches.length);
+    for (let i = 0; i < fillers; i += 1) {
+      html += '<li class="hw-result placeholder" aria-hidden="true">' +
+        '<span class="hw-ph-icon"></span><span class="hw-ph-lines">' +
+        '<span class="hw-ph-line" style="width:' + (48 + (i % 3) * 12) + '%"></span>' +
+        '<span class="hw-ph-line" style="width:' + (26 + (i % 2) * 12) + '%"></span></span></li>';
+    }
+    heroResults.innerHTML = html;
+    if (!storyRunning) positionCursor();
   };
 
   heroSearch.addEventListener("input", renderHero);
@@ -236,29 +270,45 @@
   renderHero();
 
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(function () {
-      if (previewPaused) return;
-      const rows = heroResults.querySelectorAll(".hw-result");
-      const count = activeRowCount();
-      if (!count) return;
-      rows.forEach(function (row) { row.classList.remove("selected"); });
-      previewIndex = (previewIndex + 1) % count;
-      const active = rows[previewIndex];
-      active.classList.add("selected");
-      positionCursor();
-      if (hwCursor) {
-        hwCursor.classList.remove("click");
-        hwCursor.classList.add("moving");
-        setTimeout(function () {
-          hwCursor.classList.remove("moving");
-          hwCursor.classList.add("click");
-          animateCopy(active);
-          setTimeout(function () { hwCursor.classList.remove("click"); }, 560);
-        }, 570);
-      } else {
+    const sleep = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
+    const phrase = "design";
+    const runPreviewStory = async function () {
+      storyRunning = true;
+      while (!previewPaused) {
+        moveCursorTo(heroSearch);
+        await sleep(750);
+        for (let i = 1; i <= phrase.length; i += 1) {
+          if (previewPaused) break;
+          heroSearch.value = phrase.slice(0, i);
+          renderHero();
+          await sleep(125);
+        }
+        await sleep(1150);
+        const rows = heroResults.querySelectorAll(".hw-result");
+        if (!rows.length) { await sleep(700); continue; }
+        const active = rows[0];
+        moveCursorTo(active.querySelector(".hw-title") || active);
+        await sleep(480);
+        hwCursor.classList.add("click");
         animateCopy(active);
+        await sleep(620);
+        hwCursor.classList.remove("click");
+        await sleep(1800);
+        for (let i = phrase.length - 1; i >= 0; i -= 1) {
+          if (previewPaused) break;
+          heroSearch.value = phrase.slice(0, i);
+          renderHero();
+          await sleep(60);
+        }
+        moveCursorTo(heroSearch);
+        await sleep(650);
+        heroSearch.value = "";
+        renderHero();
+        await sleep(900);
       }
-    }, 2800);
+      storyRunning = false;
+    };
+    setTimeout(runPreviewStory, 1400);
   }
 
   /* ---------- Pricing switch ---------- */

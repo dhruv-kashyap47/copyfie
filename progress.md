@@ -1212,6 +1212,41 @@ macOS marks, a macOS hand cursor, and a preview that feels like text is actually
 
 ---
 
+## 2026-12-07 — Stageshow pass: staged hero story, quieter hero ground, user-driven demo
+
+**Scope:** installed the Stageshow skill and applied its rules to the two demos and the hero.
+
+### Done
+
+- **Hero ground:** added a drifting film grain, a faint pixel grid that fades toward the
+  foot and a slow light sheen over the clean photo. Added subtle pointer parallax to the
+  photo and the bird flocks. All of it is disabled under reduced motion.
+- **Hero story:** the preview now follows a cause-and-effect loop. The hand cursor enters
+  the search field, types `design`, the list filters, the cursor clicks the result, a ghost
+  of the text flies to the clipboard icon, the icon flashes and the toast holds, then the
+  search clears and the loop resets. Fixed the phrase from `spec`, which matched no item.
+- **Restraint:** added quiet filler rows when a search filters the list, so a one-result
+  view does not leave an empty band in either demo.
+- **Cursor:** removed the I-beam variant so one hand cursor style carries the whole site.
+  Matched the hero and demo cursor sizes, then removed the demo cursor entirely per the
+  user's direction.
+- **Demo:** the Interactive demo is now purely user driven, with no automatic story.
+- **Annotation:** moved "go on, try it!" above the demo card's top-right corner with a
+  longer arrow pointing at the card, larger hand lettering, and a compact mobile layout.
+
+### Verification
+
+- Playwright: no console errors. Observed the full hero loop (selection, fly, toast, reset)
+  over 11 seconds, confirmed the demo has no cursor and still copies on click, checked the
+  note position and the fixed result height.
+- Verified reduced motion and mobile layouts in earlier passes; no em dashes in site copy.
+
+### Next up
+
+- Publish `site/`, then resume M2-00.
+
+---
+
 ## 2026-12-07 — Hero artwork cleanup, live preview motion, final copy
 
 **Scope:** the user called the posterized hero too torn and asked for an award winning

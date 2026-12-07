@@ -10,9 +10,9 @@ button, a real brand logo marquee and a comparison table.
 
 - `index.html`: markup, SEO metadata, Open Graph tags and JSON-LD (software + FAQ)
 - `styles.css`: all styling, responsive rules and reduced-motion support
-- `script.js`: live palette demos, pointer-driven glass highlight, device/price switcher,
-  FAQ, nav and scroll reveal
-- `assets/`: app icon and favicon, wordmark, self-hosted fonts, posterized hero photo,
+- `script.js`: staged hero-preview story, user-driven demo, hero parallax, pointer-driven
+  glass highlight, device/price switcher, FAQ, nav and scroll reveal
+- `assets/`: app icon and favicon, wordmark, self-hosted fonts, clean hero photo,
   palette/settings screenshots
 
 No build step, no npm packages, no runtime dependencies. Open `index.html` directly or serve
@@ -65,7 +65,22 @@ Unsplash License:
 The close-ups were cut out with GrabCut, sky and cloud remnants removed by hue mask, then
 composited and gently color graded with a fine film grain. There is no posterize or heavy
 dither, so the sky stays smooth and photographic instead of torn. The birds are original
-inline SVG paths animated in CSS.
+inline SVG paths animated in CSS. Three quiet overlays add depth without touching the photo:
+a drifting film grain, a faint pixel grid that fades toward the foot, and a slow light sheen.
+The photo and birds move a few pixels with the pointer on fine-pointer devices. Everything
+is disabled under reduced motion.
+
+## Preview and demo
+
+The hero preview is the staged story. Following Stageshow, it has one cause per motion:
+the hand cursor enters the search field, types `design`, the list filters with quiet filler
+rows in the space below, the cursor clicks the result, a ghost of that text flies to the
+clipboard icon, the icon flashes and a "Copied to clipboard" toast holds, then the search
+clears and the scene resets. It pauses permanently when the visitor focuses or clicks.
+
+The Interactive demo below is deliberately user driven. It has no story and no cursor: the
+visitor types, filters and clicks, and the toast confirms the copy. The handwritten
+"go on, try it!" note sits above the card's top-right corner with a small arrow to the card.
 
 ## Brand assets
 
@@ -86,9 +101,7 @@ inline SVG paths animated in CSS.
   to a real list or backend when one exists; it does not store addresses anywhere today.
 - The "Buy" button is a placeholder until Paddle checkout is configured (M2-16).
 - Both palette demos are UI simulations with sample clipboard items; neither accesses a
-  real clipboard. The hero preview moves a macOS hand cursor onto a row, clicks it, flies a
-  ghost of the row text to the clipboard icon, flashes that icon and shows "Copied to
-  clipboard". It pauses permanently on focus or pointerdown, respects reduced motion,
-  cycles only the top five rows so the cursor never touches the footer, and never changes
-  the page height.
+  real clipboard. Only the hero preview has an automatic story. Both keep a fixed result
+  height, so filtering never moves the page. Filler rows keep a filtered list looking full
+  instead of leaving an empty band.
 - Copy on this page contains no em dashes, no kicker labels and no promotional badges.

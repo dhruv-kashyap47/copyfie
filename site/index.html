@@ -132,6 +132,9 @@
       <div class="hero-bg" aria-hidden="true">
         <img class="hero-photo" src="assets/hero-sunflowers.webp" alt="" fetchpriority="high" />
         <div class="hero-wash"></div>
+        <div class="hero-noise"></div>
+        <div class="hero-pixels"></div>
+        <div class="hero-sheen"></div>
         <div class="bird-flock bird-flock-a">
           <svg viewBox="0 0 200 100">
             <path d="M20,40 q5,-5 10,0 q5,-5 10,0" />
@@ -230,7 +233,8 @@
           <p class="lead">The clipboard you wish your computer shipped with. Type to find anything you've copied, right here on this page.</p>
         </div>
 
-        <div class="demo-card reveal">
+        <div class="demo-stage reveal">
+          <div class="demo-card">
           <div class="demo-chrome">
             <div class="window-dots"><i></i><i></i><i></i></div>
             <span>Copyfie</span>
@@ -251,8 +255,11 @@
             <ul class="demo-results" id="demo-results" aria-live="polite"></ul>
             <div class="demo-toast" id="demo-toast" role="status">Copied to clipboard</div>
           </div>
-        </div>
-        <span class="hand-note" aria-hidden="true">go on, try it ↗</span>
+          </div>
+          <span class="hand-note" aria-hidden="true">
+            go on, try it!
+            <svg class="hand-arrow" viewBox="0 0 90 60"><path d="M82 8C58 10 30 24 14 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 50 9 34M14 50 30 45" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         <p class="demo-footnote">This is an interactive preview. The real app captures from every app on your computer.</p>
       </div>
     </section>
