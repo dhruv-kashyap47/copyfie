@@ -1212,6 +1212,35 @@ macOS marks, a macOS hand cursor, and a preview that feels like text is actually
 
 ---
 
+## 2026-12-07 — Deep frontend bug check
+
+**Scope:** static audit plus Playwright runtime checks at desktop, tablet, mobile, reduced
+motion and forced colors, followed by fixes.
+
+### Found and fixed
+
+- Ten buttons lacked `type="button"`, which could submit an enclosing form later. Added it.
+- Mobile headline had an orphaned "it." on a third line. Reduced the mobile size so it sets
+  in two lines.
+- Floating hand cursor was still visible on a touch-sized viewport. Hidden below 600 px.
+- Hero story kept running when the tab or hero was off-screen. It now waits for the hero to
+  intersect and skips beats while the document is hidden.
+
+### Verified
+
+- No duplicate IDs, no missing assets, no broken fragment links, no missing JS targets,
+  no unlabelled inputs, no buttons without type, no em dashes, `node --check` clean.
+- Playwright at 1440, 768 and 390: no horizontal overflow, no console errors, every image
+  loads when scrolled into view, nav toggle, pricing, FAQ, demo search/filter/click and hero
+  story all behave. Reduced motion hides the layers and cursor and reveals all content.
+- Forced colors keeps usable link and body colors.
+
+### Next up
+
+- Publish `site/`, then resume M2-00.
+
+---
+
 ## 2026-12-07 — Stageshow pass: staged hero story, quieter hero ground, user-driven demo
 
 **Scope:** installed the Stageshow skill and applied its rules to the two demos and the hero.

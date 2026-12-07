@@ -275,6 +275,7 @@
     const runPreviewStory = async function () {
       storyRunning = true;
       while (!previewPaused) {
+        if (document.hidden) { await sleep(1000); continue; }
         moveCursorTo(heroSearch);
         await sleep(750);
         for (let i = 1; i <= phrase.length; i += 1) {
@@ -308,7 +309,18 @@
       }
       storyRunning = false;
     };
-    setTimeout(runPreviewStory, 1400);
+    const heroShot = document.querySelector(".hero-shot");
+    if ("IntersectionObserver" in window && heroShot) {
+      const storyObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          storyObserver.disconnect();
+          setTimeout(runPreviewStory, 1400);
+        }
+      }, { threshold: 0.25 });
+      storyObserver.observe(heroShot);
+    } else {
+      setTimeout(runPreviewStory, 1400);
+    }
   }
 
   /* ---------- Pricing switch ---------- */
