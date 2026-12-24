@@ -1,4 +1,4 @@
-<h1>Copyfie - copy paste intelligence</h1>
+<h1>Copyfie - copy paste intelligence for windows, mac and Linux based systems.</h1>
 
 <h2>A fast, local-first clipboard manager for Windows, macOS, and Linux (X11).</h2>
 
